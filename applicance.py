@@ -26,3 +26,11 @@ class Appliance:
     # Return the general appliance type
     def get_appliance_type(self):
         return "General Appliance"
+
+    # Child class representing a television
+    class TV(Appliance):
+
+        # Return the appliance type
+        def get_appliance_type(self):
+            return "Television"
+
