@@ -27,16 +27,16 @@ class Appliance:
     def get_appliance_type(self):
         return "General Appliance"
 
-    # Child class representing a television
-    class TV(Appliance):
+# Child class representing a television
+class TV(Appliance):
 
-        # Return the appliance type
+
+        # Return the television type
         def get_appliance_type(self):
             return "Television"
-
+class Fan(Appliance):
     # Child class representing a fan
-    class Fan(Appliance):
 
-        # Return the appliance type
+         #Return the fan type
         def get_appliance_type(self):
             return "Fan"
