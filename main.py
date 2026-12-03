@@ -12,7 +12,7 @@ def calculate_cost(kwh, rate=ELECTRICITY_RATE):
 def get_valid_float(prompt):
     while True:
         try:
-            return float(input(prompt))
+               return float(input(prompt))
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
