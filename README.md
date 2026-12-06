@@ -16,6 +16,7 @@ The **Home Energy Monitor** is an object-oriented Python application that allows
 * `main.py` – Provides the interactive command-line menu, input validation helpers, cost calculation, and CSV read/write persistence.
 * `appliances.csv` – Stores saved appliance records (`type`, `brand`, `power`, `hours_used`).
 * `Class diagram.png` – UML class diagram illustrating inheritance and methods across `Appliance`, `TV`, and `Fan`.
+* - `TESTPLAN.md` – Contains the 10-case test plan with inputs, expected results, actual results, and pass/fail status.
 
 ## Features
 * **Object-Oriented Design:** Uses inheritance and polymorphism to model general appliances alongside specific appliance types (`TV` and `Fan`).
@@ -29,3 +30,4 @@ The **Home Energy Monitor** is an object-oriented Python application that allows
 3. Run the main program:
    ```bash
    python main.py
+   
