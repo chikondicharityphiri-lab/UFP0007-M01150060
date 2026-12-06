@@ -1,6 +1,46 @@
+import csv
+import os
 from appliance import Appliance, TV, Fan
 
+CSV_FILE = "appliances.csv"
 ELECTRICITY_RATE = 0.25  # Cost per kWh in currency units
+
+
+# Load saved appliances from appliances.csv on startup
+def load_appliances():
+    appliances = []
+    if not os.path.exists(CSV_FILE):
+        return appliances
+
+    with open(CSV_FILE, mode="r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            app_type = row["type"].strip()
+            brand = row["brand"].strip()
+            power = float(row["power"])
+            hours = float(row["hours_used"])
+
+            if app_type in ("TV", "Television"):
+                appliances.append(TV(brand, power, hours))
+            elif app_type == "Fan":
+                appliances.append(Fan(brand, power, hours))
+            else:
+                appliances.append(Appliance(brand, power, hours))
+    return appliances
+
+
+# Save all appliances back to appliances.csv
+def save_appliances(appliances):
+    with open(CSV_FILE, mode="w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["type", "brand", "power", "hours_used"])
+        for item in appliances:
+            writer.writerow([
+                item.get_appliance_type(),
+                item.get_brand(),
+                item.get_power(),
+                item.get_hours_used()
+            ])
 
 
 # Calculate daily electricity cost from kWh and rate
@@ -12,7 +52,7 @@ def calculate_cost(kwh, rate=ELECTRICITY_RATE):
 def get_valid_float(prompt):
     while True:
         try:
-               return float(input(prompt))
+            return float(input(prompt))
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
@@ -42,6 +82,7 @@ def add_appliance(appliances):
             new_item = Appliance(brand, power, hours)
 
         appliances.append(new_item)
+        save_appliances(appliances)
         print(f"Added {new_item.get_brand()} ({new_item.get_appliance_type()}) successfully!")
     except ValueError as error:
         print(f"Error: {error}")
@@ -74,7 +115,7 @@ def view_appliances(appliances):
 
 # Main menu loop
 def main():
-    appliances = []
+    appliances = load_appliances()
 
     while True:
         print("\n=== Home Energy Monitor Menu ===")
